@@ -1,64 +1,33 @@
-# Zebrafish
+# Zebrafish 9.3
 
-A C chess engine with a local browser app for playing and analyzing games,
-plus tools for comparing new engine versions. The current accepted release is
-**9.2**; [release history and strength measurements](history/ELO_HISTORY.md)
-record the evidence behind each version.
+UCI chess engine by Justin Morrill (USA). This release branch contains the exact source and NNUE distributed with the tested Windows AVX2 release. Development continues on `main`.
 
-## Start here
+## Downloads
 
-Open [launchers/](launchers/README.md) and double-click the file for your task:
+Download `zebrafish-9.3-win64-avx2.zip` from the [v9.3 release](https://github.com/justin-t-morrill/zebrafish-chess/releases/tag/v9.3). Extract all files and keep `nnue-9.1.bin` beside the executable. Windows 10/11 x64 and an x86-64-v3 compatible CPU (including AVX2) are required. No AVX-512 is required.
 
-| Launcher | Task |
-| --- | --- |
-| `launchers/Zebrafish.cmd` | Play chess and analyze games |
-| `launchers/Zebrafish-Bot.cmd` | Run the locally configured Lichess bot |
-| `launchers/Zebrafish-Test.cmd` | Set up a version comparison |
-| `launchers/Zebrafish-Live.cmd` | Watch active tests and pause, resume or stop them |
-| `launchers/Zebrafish-Results.cmd` | Browse completed tests and saved games |
-| `launchers/Zebrafish-Build.cmd` | Build an isolated test candidate |
+## Build
 
-One-time setup and alternate interfaces are in `launchers/optional/`.
-The old saved-release dashboard controls are in `launchers/legacy/`.
-[Launcher instructions](launchers/README.md) explain each file and prerequisites.
-
-## First installation
-
-Use Windows, Python 3.11+ and GCC with MinGW Windows libraries. From the
-repository root:
+Install MinGW-w64 GCC for Windows and put `gcc.exe` on PATH. From this directory run:
 
 ```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install -e .
-.\launchers\Zebrafish-Build.cmd -Current
-.\launchers\Zebrafish.cmd
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Build-Source.ps1
 ```
 
-Compiled programs, private tokens, downloaded dependencies and generated data
-stay local. Large rating models, the exact frozen rated-opponent binary,
-Cute Chess and the Lichess bot environment have
-[additional setup steps](launchers/README.md#fresh-checkout).
+The tested build used MSYS2 UCRT64 GCC 16.1.0. See [README.txt](README.txt) and [BUILD-INFO.json](BUILD-INFO.json) for build instructions and exact inputs. `SHA256SUMS.txt` covers the original source-package files; this Markdown README and VALIDATION.md are supplemental publication documentation.
 
-## Find your way
+## Engine settings
 
-| Folder | Contents |
-| --- | --- |
-| [launchers/](launchers/README.md) | Double-click entry points |
-| [apps/](apps/README.md) | Browser app, testing dashboard and desktop reviewer |
-| [src/zebrafish/](src/zebrafish) | Shared review, rating, opponent and workflow code |
-| [engine/](engine/README.md) | Active C engine and explanation helper |
-| [resources/](resources/README.md) | Books, networks, artwork and frozen runtime inputs |
-| [tests/](tests/README.md) | Application, workflow, review and browser checks |
-| [tools/](tools/README.md) | Builds, matches, calibration, downloads and diagnostics |
-| [research/](research/README.md) | Training pipelines, experiments and their findings |
-| [history/](history/README.md) | Accepted source snapshots and release evidence |
-| [integrations/lichess/](integrations/lichess/README.md) | Bot setup and supervisor |
-| [third_party/](third_party/README.md) | Upstream code, opening sources and licenses |
-| [config/](config) | Resource locations and compatibility mappings |
-| [docs/](docs/README.md) | Usage, architecture and development records |
+- Standard chess, UCI; no command-line arguments required.
+- Threads: 1–16, default 1. Hash: 1–4096 MiB, default 256 MiB.
+- OwnBook defaults to false. Ponder and learning are not implemented.
+- Optional external Syzygy WDL/DTZ tablebases, up to six pieces, configured through SyzygyPath. Tablebase data is not bundled.
+- The engine requires the included project-trained NNUE.
 
-Local-only `build/` contains compiled output; `local/` contains models,
-datasets, reviews, runs, logs and migration records. Existing installations
-retain ignored compatibility paths for saved work and running processes.
-See [the layout guide](docs/architecture.md) and
-[what belongs in Git](docs/source-control.md).
+## Validation and rating
+
+216 completed stability games at 2+1 and 15+10 with 1 and 4 threads produced zero Zebrafish operational failures. See [VALIDATION.md](VALIDATION.md). Version 9.3 has no established CCRL rating. These local stability games do not establish a rating.
+
+## License and credits
+
+First-party engine source, trained network, and release tooling/documentation are MIT licensed; see [LICENSE.txt](LICENSE.txt). Fathom retains its MIT notice in [fathom/LICENSE](fathom/LICENSE). Development was AI assisted using OpenAI Codex. See [CREDITS.txt](CREDITS.txt) and `training-provenance/` for acknowledgments and network provenance.

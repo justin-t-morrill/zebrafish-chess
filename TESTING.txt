@@ -1,0 +1,52 @@
+Zebrafish 9.3 release checklist
+
+1. EXTRACT AND CHECK
+Extract the ZIP to a new folder, preferably on another Windows PC. Keep the
+NNUE file beside the executable. Run:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Verify-Release.ps1
+Use Bypass only for this reviewed local script/process; no machine-wide
+execution-policy change is needed. Expected: all checks PASS and exit code 0.
+Do not edit files covered by SHA256SUMS.txt after creating the release ZIP.
+
+2. INDEPENDENT CPU/GUI TEST
+Use a Windows x64 AVX2-only machine without AVX-512 if available. It should
+work without Python, GCC, MSYS2, the development repository, or GPU software.
+An older non-AVX2 PC is outside this build's supported CPU target.
+Install zebrafish-9.3-win64-avx2.exe as UCI in Cute Chess or Arena, with no
+arguments. Confirm identity Zebrafish 9.3 / Justin Morrill, Hash=256,
+Threads=1, OwnBook=false, Use NNUE=true and MultiPV=1.
+Analyze a position, stop it, start another, and play a full timed game.
+Repeat with 4 threads if the machine has enough cores. Check for missing-DLL
+or illegal-instruction errors, frozen GUI, missing moves and failure to exit.
+
+3. STABILITY TOURNAMENT
+Run at least 200-500 games against several established engines. Use paired
+openings and a common external book/suite; keep Zebrafish's OwnBook=false.
+Suggested controls: 2+1 blitz and a smaller 15+10 sample. For a CCRL-style
+comparison, calibrate controls using CCRL's Stockfish 10 reference procedure.
+Keep ponder/learning off and use equal hash and comparable thread counts.
+Test Threads=1 separately from Threads=4; do not oversubscribe CPU cores.
+Avoid generous engine time margins that hide deadline overruns. Save PGNs
+and host logs. Acceptance: zero crashes, illegal moves, disconnects, hangs
+or time forfeits. Investigate every such event before publishing.
+The short local packaging gauntlet is a smoke test, not a rating estimate
+or a substitute for this longer run.
+
+4. OPTIONAL TABLEBASE TEST
+Use an existing complete Syzygy set; no new download is required to test the
+ordinary engine. Set SyzygyPath in the GUI and keep Syzygy50MoveRule=true.
+For a set containing KQvK WDL and DTZ, run:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Verify-Release.ps1 -SyzygyPath 'D:\Syzygy'
+The script requires actual KQvK hits when a path is supplied, then tests with
+probing disabled again. A partial path may correctly fail this optional check.
+Also play endgames with probing on/off, including promotion and the 50-move
+rule. Set the tester's allowed SyzygyProbeLimit (4, 5 or 6) as appropriate.
+
+5. RELEASE CHECK
+Confirm the author details, MIT license, credits, exact version/network and
+download links in the submission draft. Keep the matching source ZIP beside
+the binary ZIP when publishing. A rebuild or edited file requires rerunning
+verification and regenerating checksums. Publish only after author approval.
+
+CCRL submission guide:
+https://kirill-kryukov.com/chess/discussion-board/viewtopic.php?t=11975

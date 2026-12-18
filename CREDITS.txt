@@ -1,0 +1,32 @@
+Zebrafish engine and bundled trained network
+Author: Justin Morrill (USA)
+License for this release's first-party engine source, network and release
+documentation/tooling: MIT, in LICENSE.txt.
+Development and release preparation used AI assistance (OpenAI Codex).
+
+Fathom Syzygy probing library
+https://github.com/jdart1/Fathom
+Copyright (c) 2013-2018 Ronald de Man
+Copyright (c) 2015 basil00
+Copyright (c) 2016-2025 Jon Dart
+MIT license; exact upstream notice is in licenses/Fathom-LICENSE.txt.
+
+Evaluation and training
+The classical evaluator uses the PeSTO tapered piece-square evaluation
+approach; source comments retain the original and tuned tables for review.
+https://www.chessprogramming.org/PeSTO%27s_Evaluation_Function
+Move encoding and search techniques are documented in the engine source.
+The NNUE trainer uses the Bullet framework by jw1912 and contributors:
+https://github.com/jw1912/bullet
+Bullet training software is not linked into the runtime executable.
+The accepted network was trained in this project, with the 9.1 four-head
+training initialized from the project's accepted 8.3 checkpoint. Recorded
+training inputs include Lichess evaluation positions and controlled engine
+positions. No external engine's network binary is included.
+Lichess evaluation data: https://database.lichess.org/#evals
+The corresponding source ZIP includes the documented training provenance.
+
+Compiler/toolchain: GCC from MSYS2/MinGW-w64. System Windows libraries are
+linked; the compiler and Windows libraries are not distributed in the ZIP.
+Cute Chess and other opponent engines used in testing are not included and
+are not affiliated with Zebrafish.

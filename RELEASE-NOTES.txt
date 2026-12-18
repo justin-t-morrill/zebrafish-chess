@@ -1,0 +1,21 @@
+Zebrafish 9.3 Windows AVX2 release preparation - 2026-12-16
+
+Base: frozen history/engines/v9/source_9.3, not an experimental candidate.
+Network: accepted nnue-9.1.bin, unchanged.
+
+Release-only source adjustments, recorded in BUILD-INFO.json:
+- Start in UCI mode with no arguments; --uci remains supported.
+- Add --selftest with a process exit code indicating success/failure.
+- Identify the author as Justin Morrill.
+- Default Hash to 256 MiB and OwnBook to false, matching advertised options.
+- Start with no tablebases; configure them explicitly with SyzygyPath.
+- Fail startup when the default NNUE file cannot be loaded.
+
+No search rules, evaluation weights, network bytes, or clock policy changed.
+Compiler target: x86-64-v3 with AVX-512 disabled, for both engine and Fathom.
+The native CPU build from development is not shipped.
+This package does not contain the web app, native GUI executable, books,
+tablebase data, training data, opponent engines, credentials, or local logs.
+
+The version number remains 9.3. Binary filenames and UCI identity are versioned.
+Future code/network changes should receive a distinct release version.
